@@ -76,9 +76,9 @@ function Products() {
           </select>
         </div>
       </div>
-      <div className="products-grid">
+      <div className="products-grid fade-in-grid">
         {filtered.map((product) => (
-          <div key={product.id} className="product-card">
+          <div key={product.id} className="product-card glass-card">
             <div className="product-image-wrapper">
               <img
                 src={product.image}
@@ -96,7 +96,7 @@ function Products() {
               <span className="product-price">{currency.format(product.price)}</span>
               <button
                 type="button"
-                className="primary-button"
+                className="btn-pill add-to-cart-button"
                 onClick={() => addToCart(product)}
               >
                 Add to Cart

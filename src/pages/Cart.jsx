@@ -17,14 +17,14 @@ function Cart() {
     <div className="page">
       <div className="page-header">
         <h1 className="page-title">Cart</h1>
-        <div className="cart-summary">
+        <div className="cart-summary glass-card">
           <span>Items: {totalItems}</span>
           <span>Total: {currency.format(totalPrice)}</span>
         </div>
       </div>
       <div className="cart-list">
         {items.map((item) => (
-          <div key={item.id} className="cart-item">
+          <div key={item.id} className="cart-item glass-card">
             <div className="cart-item-image-wrapper">
               <img
                 src={item.image}
