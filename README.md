@@ -1,25 +1,55 @@
-# Mini Ecommerce App (React + Vite + FakeStore API)
+# Mini Ecommerce App – React + Vite + FakeStore API
 
-This project is a mini eCommerce application built for an exam-style assignment. It demonstrates:
+![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
+![Version](https://img.shields.io/badge/version-0.0.0-informational)
+![Dependencies](https://img.shields.io/badge/dependencies-react%2019%20%7C%20vite%208-blue)
+
+Tiny but production-style eCommerce app built with React, Vite, React Router, and the FakeStore API. It demonstrates:
 
 - Client-side routing with React Router
-- Global state management with the Context API
-- Cart persistence using localStorage
-- Data fetching and filtering with the FakeStore API
+- Global cart state with the Context API
+- Cart persistence using `localStorage`
+- Data fetching and filtering from the FakeStore API
 
-The app provides three main pages: Products, Cart, and About, along with a shared navbar that displays the dynamic cart item count.
+The UI currently includes:
+
+- Products catalogue with category filter and add-to-cart flow
+- Cart page with item breakdown and derived totals
+- About page describing the stack and architecture
+- Shared navbar that surfaces the dynamic cart item count
+
+> Designed as an exam-style project, but structured like a real-world mini store.
+
+---
 
 ## Table of Contents
 
+- [Overview](#overview)
 - [Tech Stack](#tech-stack)
-- [Getting Started](#getting-started)
+- [Installation](#installation)
+- [Running the App](#running-the-app)
 - [Available Scripts](#available-scripts)
 - [Project Structure](#project-structure)
-- [File-by-File Documentation](#file-by-file-documentation)
-  - [Root-Level Files](#root-level-files)
-  - [Source Files (`src/`)](#source-files-src)
-- [Routing Overview](#routing-overview)
-- [Cart and Context Overview](#cart-and-context-overview)
+- [Usage Examples](#usage-examples)
+- [API & Architecture](#api--architecture)
+  - [Cart Context API](#cart-context-api)
+  - [Routing](#routing)
+- [Contributing](#contributing)
+- [License](#license)
+
+---
+
+## Overview
+
+This app is a single-page React storefront that consumes the FakeStore API and exposes:
+
+- A products grid with category filtering and “Add to Cart” interactions
+- A cart view that aggregates quantities and totals
+- Client-side routing between pages with a persistent navbar
+
+All business logic (routing, context, API calls) is intentionally small and easy to reason about so it can be used for teaching, exams, or technical demos.
+
+---
 
 ## Tech Stack
 
@@ -29,7 +59,20 @@ The app provides three main pages: Products, Cart, and About, along with a share
 - Vite 8 (React template)
 - ESLint for basic linting
 
-## Getting Started
+## Tech Stack
+
+| Layer        | Technology                                         |
+| ------------ | -------------------------------------------------- |
+| View         | React 19 (functional components)                   |
+| Routing      | React Router DOM 7                                 |
+| State        | Context API + custom hook (`useCart`)              |
+| Tooling      | Vite 8 (React template)                            |
+| Linting      | ESLint 9                                           |
+| Data source  | FakeStore API (`https://fakestoreapi.com/products`) |
+
+---
+
+## Installation
 
 ### Prerequisites
 
@@ -68,6 +111,8 @@ npm run preview
 npm run lint
 ```
 
+---
+
 ## Available Scripts
 
 All scripts are defined in `package.json`:
@@ -77,13 +122,18 @@ All scripts are defined in `package.json`:
 - `npm run preview` – Preview the production build locally.
 - `npm run lint` – Run ESLint on the project files.
 
+---
+
+## Project Structure
+
+<details>
+<summary><strong>Click to expand file tree</strong></summary>
+
 ## Project Structure
 
 ```text
 .
 ├─ public/
-│  └─ vite.svg
-├─ src/
 │  ├─ assets/
 │  │  └─ react.svg
 │  ├─ components/
@@ -94,6 +144,7 @@ All scripts are defined in `package.json`:
 │  │  ├─ About.jsx
 │  │  ├─ Cart.jsx
 │  │  └─ Products.jsx
+│  ├─ luxury-glass.css
 │  ├─ App.css
 │  ├─ App.jsx
 │  ├─ index.css
@@ -106,6 +157,135 @@ All scripts are defined in `package.json`:
 ├─ package.json
 └─ vite.config.js
 ```
+
+</details>
+
+### Key directories and files
+
+| Path                            | Purpose                                                                 |
+| ------------------------------- | ----------------------------------------------------------------------- |
+| `src/main.jsx`                  | React entry point, sets up router and cart context                     |
+| `src/App.jsx`                   | Top-level layout and route configuration                               |
+| `src/components/Navbar.jsx`     | Persistent navigation with cart count and theme toggle                 |
+| `src/context/CartContext.jsx`   | Cart state, derived values, and helper actions (`useCart`)             |
+| `src/pages/Products.jsx`        | Products listing, filtering, and Add-to-Cart interactions              |
+| `src/pages/Cart.jsx`            | Cart details and totals                                                |
+| `src/pages/About.jsx`           | Static explanation of the app and data source                          |
+| `src/luxury-glass.css`          | Dual-theme (Luxury/Retro) styling, animations, and typography          |
+| `src/App.css`, `src/index.css`  | Legacy/global styling (may be partially overridden by theme CSS)       |
+| `eslint.config.js`              | ESLint configuration                                                   |
+| `vite.config.js`                | Vite bundler configuration                                             |
+
+---
+
+## Usage Examples
+
+### Navigating between pages
+
+Once the dev server is running, the main routes are:
+
+| Route   | Screen   | Description                                         |
+| ------- | -------- | --------------------------------------------------- |
+| `/`     | Products | Product grid with filter and add-to-cart buttons   |
+| `/cart` | Cart     | List of items, quantities, and total price         |
+| `/about`| About    | Info about the app, stack, and FakeStore API       |
+
+The navbar uses `NavLink` to keep URLs in sync with the UI while avoiding full page reloads.
+
+### Adding items to the cart
+
+```jsx
+import { useCart } from './context/CartContext.jsx'
+
+function ProductCard({ product }) {
+  const { addToCart } = useCart()
+
+  return (
+    <button type="button" onClick={() => addToCart(product)}>
+      Add to Cart
+    </button>
+  )
+}
+```
+
+The cart count in the navbar updates automatically when items are added.
+
+### Theme switching (UI only)
+
+The navbar includes a **Switch Theme** button which toggles the global theme between:
+
+- **Luxury** – black canvas, soft glass cards, white/gray typography
+- **Retro Futurism** – neon cyan/pink accents and gradient background
+
+This is controlled by a `data-theme` attribute on `<body>` and pure CSS variables; no business logic or routing is affected.
+
+---
+
+## API & Architecture
+
+<details>
+<summary><strong>Cart Context API</strong></summary>
+<br />
+
+Cart behavior is centralized in [`src/context/CartContext.jsx`](file:///c:/Users/Vineet/OneDrive/Documents/REACT-FINAL-EXAM/src/context/CartContext.jsx).
+
+### Public API (via `useCart`)
+
+| Property / Function | Type                       | Description                                        |
+| ------------------- | -------------------------- | -------------------------------------------------- |
+| `items`             | `Array<CartItem>`          | All cart line items                                |
+| `cartCount`         | `number`                   | Total quantity across items                        |
+| `totalPrice`        | `number`                   | Sum of `price * quantity` per item                 |
+| `addToCart(product)`| `(Product) => void`        | Adds new product or increments existing quantity   |
+
+State is persisted to `localStorage` and restored on initial load.
+
+</details>
+
+<details>
+<summary><strong>Routing</strong></summary>
+<br />
+
+Routing is defined in [`src/App.jsx`](file:///c:/Users/Vineet/OneDrive/Documents/REACT-FINAL-EXAM/src/App.jsx) using `Routes` and `Route` from `react-router-dom`:
+
+- `/` → `Products`
+- `/cart` → `Cart`
+- `/about` → `About`
+
+`BrowserRouter` is wired up in [`src/main.jsx`](file:///c:/Users/Vineet/OneDrive/Documents/REACT-FINAL-EXAM/src/main.jsx), and the `Navbar` is rendered outside of the routes so it persists across page changes.
+
+</details>
+
+---
+
+## Contributing
+
+Contributions are welcome, especially around:
+
+- Improving UI/UX and accessibility
+- Adding tests or performance improvements
+- Enhancing documentation or examples
+
+### Workflow
+
+1. Fork the repository and create a feature branch.
+2. Install dependencies with `npm install`.
+3. Run `npm run lint` and `npm run build` to ensure everything passes.
+4. Open a pull request with:
+   - A clear description of the change
+   - Screenshots or GIFs for UI changes where helpful
+
+For small fixes (typos, docs), a single well-described commit is sufficient.
+
+---
+
+## License
+
+No explicit license has been provided for this project yet.
+
+If you plan to use this code in a production or open-source setting, add an appropriate `LICENSE` file (for example, MIT) and update this section accordingly.
+
+---
 
 ## File-by-File Documentation
 
@@ -179,26 +359,35 @@ Usage: this file is executed automatically when running `npm run dev` or buildin
 #### `src/App.jsx`
 
 - Top-level UI component defining the layout and routes.
-- Imports component-level styles from `App.css`.
+- Imports global theme styles from `luxury-glass.css`.
 - Renders the `Navbar` on all pages.
 - Defines application routes using `Routes` and `Route`:
   - `/` renders `Products`
   - `/cart` renders `Cart`
   - `/about` renders `About`
+- Controls the current visual theme (`luxury` or `retro`) and applies it via a `data-theme` attribute on `<body>`.
 
 This file is responsible for tying together navigation and page components.
 
 #### `src/index.css`
 
 - Global CSS styles applied across the app.
-- Sets base typography, dark gradient background, and general layout defaults.
-- Provides a consistent visual theme for the entire application.
+- Sets base typography, background, and layout defaults used by the initial template.
 
 #### `src/App.css`
 
-- Component-level styles for the main layout and all UI elements.
-- Styles the navbar, product cards, cart page, buttons, and status messages.
-- Implements the dark gradient theme, glassmorphism effects, and animations used in the UI.
+- Legacy component-level styles for the main layout and UI elements.
+- Some of these styles are overridden by `luxury-glass.css` as the theme system evolves.
+
+#### `src/luxury-glass.css`
+
+- Theme stylesheet defining:
+  - Luxury theme (black canvas, glassmorphism cards, white/gray text)
+  - Retro Futurism theme (gradient background, neon cyan/pink accents)
+- Uses `body[data-theme="luxury" \| "retro"]` and CSS variables for:
+  - Colors, typography, and elevations
+  - Product-card fade-in and hover lift
+  - Button hover scale and glow
 
 #### `src/components/Navbar.jsx`
 
@@ -208,6 +397,7 @@ This file is responsible for tying together navigation and page components.
   - Cart
   - About
 - Displays the dynamic cart count next to the Cart link by consuming `useCart` from `CartContext`.
+- Includes a **Switch Theme** button that toggles between the Luxury and Retro themes.
 - Applies active link styling based on the current route.
 
 #### `src/context/CartContext.jsx`
